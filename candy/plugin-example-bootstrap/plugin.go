@@ -21,8 +21,6 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.181.0001"
-
 // NewProvider returns the bootstrap provider for in-proc (compiled-in) registration or out-of-proc serving.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
@@ -33,7 +31,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // invoked with the raw config, not a structured plugin_input; there is NO schema-less
 // plugin, the schema is the uniform surface every plugin presents.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "verb", Word: "examplebootstrap", Phase: sdk.PhaseBootstrap}},
 		schemaFS)
 }
